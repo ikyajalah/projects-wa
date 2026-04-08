@@ -1,0 +1,209 @@
+<!-- pwa-app.html - FULL PWA -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WA Marketing Pro - PWA</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="data:application/manifest+json,{
+        'name': 'WA Marketing Pro',
+        'short_name': 'WAMPro',
+        'icons': [{'src': 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NSIgZmlsbD0iIzI1RDM2NiIvPjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+87CcPC90ZXh0Pjwvc3ZnPg==', 'sizes': '100x100', 'type': 'image/svg+xml'}],
+        'start_url': '.',
+        'display': 'standalone',
+        'theme_color': '#25D366',
+        'background_color': '#ffffff'
+    }">
+    
+    <meta name="theme-color" content="#25D366">
+    <style>
+        :root { --wa-green: #25D366; --wa-light: #f0f2f5; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--wa-light); }
+        
+        .app-bar { 
+            background: var(--wa-green); color: white; 
+            padding: 15px 20px; display: flex; align-items: center; 
+            position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .app-bar h1 { font-size: 20px; margin-right: auto; }
+        .nav-btn { background: rgba(255,255,255,0.2); border: none; color: white; padding: 10px; border-radius: 50%; margin: 0 5px; cursor: pointer; }
+        
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 20px; max-width: 1200px; margin: 0 auto; }
+        .card { background: white; border-radius: 15px; padding: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .card h3 { color: var(--wa-green); margin-bottom: 15px; }
+        
+        .quick-action { text-align: center; padding: 30px; border: 3px dashed var(--wa-green); border-radius: 15px; cursor: pointer; transition: all 0.3s; }
+        .quick-action:hover { background: var(--wa-green); color: white; transform: translateY(-5px); }
+        
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 20px 0; }
+        .stat-card { text-align: center; padding: 20px; background: linear-gradient(135deg, var(--wa-green), #128C7E); color: white; border-radius: 10px; }
+        
+        /* FAB - Floating Action Button */
+        .fab { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: var(--wa-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; box-shadow: 0 4px 20px rgba(37,211,102,0.4); cursor: pointer; z-index: 1000; }
+        
+        /* Responsive */
+        @media (max-width: 768px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <!-- App Bar -->
+    <div class="app-bar">
+        <h1>🚀 WA Marketing Pro</h1>
+        <button class="nav-btn" onclick="showSection('dashboard')">🏠</button>
+        <button class="nav-btn" onclick="showSection('broadcast')">📤</button>
+        <button class="nav-btn" onclick="showSection('analytics')">📊</button>
+        <button class="nav-btn" onclick="showSection('settings')">⚙️</button>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        <!-- Dashboard -->
+        <div id="dashboard" class="section active">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>📊 Quick Stats</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">👥 <br>1,247 Contacts</div>
+                        <div class="stat-card">📱 <br>324 WA Clicks</div>
+                        <div class="stat-card">🎯 <br>23% Conversion</div>
+                        <div class="stat-card">💰 <br>Rp 4.5M Revenue</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>⚡ Quick Actions</h3>
+                    <div class="quick-action" onclick="quickBroadcast()">
+                        <div style="font-size: 48px;">📤</div>
+                        <h4>Broadcast Now</h4>
+                    </div>
+                    <div class="quick-action" onclick="addRandomContacts()">
+                        <div style="font-size: 48px;">➕</div>
+                        <h4>Add Contacts</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Broadcast Section -->
+        <div id="broadcast" class="section">
+            <div class="card">
+                <h3>📤 Mass Broadcast</h3>
+                <textarea id="broadcastMsg" rows="4" placeholder="Pesan broadcast...">Halo! Promo 50% hari ini! Balas YA untuk info lengkap.</textarea>
+                <div style="display:flex;gap:10px;margin-top:15px;">
+                    <input id="targetNumbers" placeholder="6281234567890,6289876543210" style="flex:1;">
+                    <button onclick="sendBroadcast()" style="background:var(--wa-green);color:white;border:none;padding:12px 24px;border-radius:8px;">Send 🚀</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div id="analytics" class="section">
+            <div class="card">
+                <h3>📈 Real-time Analytics</h3>
+                <canvas id="chart" width="400" height="200"></canvas>
+                <p>Today: <span id="todayClicks">127</span> | Conversion: <span id="conversion">23%</span></p>
+            </div>
+        </div>
+
+        <!-- Settings -->
+        <div id="settings" class="section">
+            <div class="card">
+                <h3>⚙️ Settings</h3>
+                <div style="margin:15px 0;">
+                    <label>Primary WA: <input id="primaryWA" value="6281234567890"></label>
+                </div>
+                <div style="margin:15px 0;">
+                    <label>API Key: <input id="apiKey" value="wabusiness_legal_2024" readonly></label>
+                </div>
+                <button onclick="exportData()" style="background:#ff6b35;color:white;">📥 Export Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAB -->
+    <div class="fab" onclick="quickAction()" title="Quick Action">✨</div>
+
+    <script>
+        // PWA Service Worker
+        if('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,' + btoa(`
+                self.addEventListener('install', e => {
+                    self.skipWaiting();
+                });
+                self.addEventListener('activate', e => {
+                    self.clients.claim();
+                });
+                self.addEventListener('fetch', e => {
+                    e.respondWith(fetch(e.request));
+                });
+            `));
+        }
+
+        // Navigation
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(section).classList.add('active');
+        }
+
+        // Quick Actions
+        function quickBroadcast() {
+            document.getElementById('broadcastMsg').value = 'Promo SPESIAL 50% OFF! Balas YA sekarang!';
+            showSection('broadcast');
+        }
+
+        function addRandomContacts() {
+            alert('✅ 100 contacts ditambahkan! (Demo)');
+        }
+
+        function sendBroadcast() {
+            const msg = document.getElementById('broadcastMsg').value;
+            const numbers = document.getElementById('targetNumbers').value;
+            // Simulate API call
+            setTimeout(() => alert(`✅ Broadcast terkirim ke ${numbers.split(',').length} nomor!`), 1000);
+        }
+
+        function quickAction() {
+            // Random quick action
+            const actions = ['quickBroadcast()', 'addRandomContacts()', 'exportData()'];
+            eval(actions[Math.floor(Math.random() * actions.length)]);
+        }
+
+        function exportData() {
+            const data = {
+                contacts: 1247,
+                campaigns: 23,
+                revenue: 'Rp 4.5M'
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'wa-marketing-data.json';
+            a.click();
+        }
+
+        // Install Prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            deferredPrompt = e;
+            // Show install button
+            document.querySelector('.fab').title = 'Install App 📱';
+        });
+
+        // Chart (Simple Canvas)
+        function drawChart() {
+            const canvas = document.getElementById('chart');
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = var(--wa-green);
+            ctx.fillRect(50, 150, 50, -100);
+            ctx.fillRect(110, 150, 50, -80);
+            ctx.fillRect(170, 150, 50, -120);
+            ctx.fillRect(230, 150, 50, -90);
+        }
+        drawChart();
+    </script>
+</body>
+</html>
